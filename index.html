@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IB Pseudocode Practice</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .question-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .question-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .question-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+
+        .question-text {
+            color: #333;
+            font-size: 1.1em;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+        }
+
+        .question-text ul {
+            margin-left: 30px;
+            margin-top: 10px;
+        }
+
+        .question-text li {
+            margin-bottom: 5px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 200px;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            resize: vertical;
+            transition: border-color 0.3s ease;
+            background: #fafafa;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1em;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-reveal {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-reveal:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-hide {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-hide:hover {
+            background: #5a6268;
+        }
+
+        .btn-clear {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-clear:hover {
+            background: #c82333;
+        }
+
+        .answer-section {
+            margin-top: 20px;
+            padding: 20px;
+            background: #e8f5e9;
+            border-radius: 8px;
+            border-left: 4px solid #4caf50;
+            display: none;
+        }
+
+        .answer-section.visible {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .answer-title {
+            color: #2e7d32;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .answer-code {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            white-space: pre-wrap;
+            color: #333;
+            border: 1px solid #c8e6c9;
+        }
+
+        .conventions-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+
+        .conventions-box h3 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .conventions-box ul {
+            margin-left: 20px;
+            color: #856404;
+        }
+
+        .conventions-box li {
+            margin-bottom: 5px;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            padding: 20px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .question-card {
+                padding: 20px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>IB Pseudocode Practice</h1>
+            <p class="subtitle">DP Computer Science - Pseudocoding Tasks</p>
+        </header>
+
+        <div class="conventions-box">
+            <h3>📋 IB Pseudocode Conventions Reminder</h3>
+            <ul>
+                <li><strong>Variable names:</strong> ALL CAPITALS (e.g., CITY, COUNT)</li>
+                <li><strong>Keywords:</strong> lowercase (e.g., loop, if, then, end)</li>
+                <li><strong>Assignment:</strong> Use = (e.g., N = 5)</li>
+                <li><strong>Output:</strong> output statement (e.g., output "Hello")</li>
+                <li><strong>Arrays:</strong> Zero-indexed (e.g., VALUE[0])</li>
+            </ul>
+        </div>
+
+        <!-- Question 1 -->
+        <div class="question-card">
+            <span class="question-number">Question 1</span>
+            <div class="question-text">
+                Write pseudocode that reads two numbers from input and multiplies them together and prints out their product.
+            </div>
+            <textarea id="answer1" placeholder="Write your pseudocode here..."></textarea>
+            <div class="button-group">
+                <button class="btn-reveal" onclick="toggleAnswer(1)">Reveal Answer</button>
+                <button class="btn-clear" onclick="clearAnswer(1)">Clear</button>
+            </div>
+            <div class="answer-section" id="solution1">
+                <div class="answer-title">✓ Sample Solution:</div>
+                <div class="answer-code">input NUM1
+input NUM2
+PRODUCT = NUM1 * NUM2
+output PRODUCT</div>
+            </div>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="question-card">
+            <span class="question-number">Question 2</span>
+            <div class="question-text">
+                Write pseudocode that tells a user that the number they entered is not a 5 or a 6.
+            </div>
+            <textarea id="answer2" placeholder="Write your pseudocode here..."></textarea>
+            <div class="button-group">
+                <button class="btn-reveal" onclick="toggleAnswer(2)">Reveal Answer</button>
+                <button class="btn-clear" onclick="clearAnswer(2)">Clear</button>
+            </div>
+            <div class="answer-section" id="solution2">
+                <div class="answer-title">✓ Sample Solution:</div>
+                <div class="answer-code">input NUMBER
+if NOT (NUMBER = 5 OR NUMBER = 6) then
+    output "The number is not a 5 or a 6"
+end if</div>
+            </div>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="question-card">
+            <span class="question-number">Question 3</span>
+            <div class="question-text">
+                Write pseudocode that performs the following:
+                <ul>
+                    <li>a. Ask a user to enter a number.</li>
+                    <li>b. If the number is between 0 and 10, write the word blue.</li>
+                    <li>c. If the number is between 10 and 20, write the word red.</li>
+                    <li>d. If the number is between 20 and 30, write the word green.</li>
+                    <li>e. If it is any other number, write that it is not a correct color option.</li>
+                </ul>
+            </div>
+            <textarea id="answer3" placeholder="Write your pseudocode here..."></textarea>
+            <div class="button-group">
+                <button class="btn-reveal" onclick="toggleAnswer(3)">Reveal Answer</button>
+                <button class="btn-clear" onclick="clearAnswer(3)">Clear</button>
+            </div>
+            <div class="answer-section" id="solution3">
+                <div class="answer-title">✓ Sample Solution:</div>
+                <div class="answer-code">input NUMBER
+if NUMBER >= 0 AND NUMBER <= 10 then
+    output "blue"
+else if NUMBER > 10 AND NUMBER <= 20 then
+    output "red"
+else if NUMBER > 20 AND NUMBER <= 30 then
+    output "green"
+else
+    output "Not a correct color option"
+end if</div>
+            </div>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="question-card">
+            <span class="question-number">Question 4</span>
+            <div class="question-text">
+                Write pseudocode to print all multiples of 5 between 1 and 100 (inclusive of 1 and 100).
+            </div>
+            <textarea id="answer4" placeholder="Write your pseudocode here..."></textarea>
+            <div class="button-group">
+                <button class="btn-reveal" onclick="toggleAnswer(4)">Reveal Answer</button>
+                <button class="btn-clear" onclick="clearAnswer(4)">Clear</button>
+            </div>
+            <div class="answer-section" id="solution4">
+                <div class="answer-title">✓ Sample Solution:</div>
+                <div class="answer-code">loop NUM from 1 to 100
+    if NUM mod 5 = 0 then
+        output NUM
+    end if
+end loop
+
+// Alternative solution:
+loop NUM from 5 to 100
+    if NUM mod 5 = 0 then
+        output NUM
+    end if
+end loop</div>
+            </div>
+        </div>
+
+        <!-- Question 5 -->
+        <div class="question-card">
+            <span class="question-number">Question 5</span>
+            <div class="question-text">
+                Write pseudocode that will count and display all the even numbers up to a user entered stopping point.
+            </div>
+            <textarea id="answer5" placeholder="Write your pseudocode here..."></textarea>
+            <div class="button-group">
+                <button class="btn-reveal" onclick="toggleAnswer(5)">Reveal Answer</button>
+                <button class="btn-clear" onclick="clearAnswer(5)">Clear</button>
+            </div>
+            <div class="answer-section" id="solution5">
+                <div class="answer-title">✓ Sample Solution:</div>
+                <div class="answer-code">input LIMIT
+COUNT = 0
+loop NUM from 1 to LIMIT
+    if NUM mod 2 = 0 then
+        output NUM
+        COUNT = COUNT + 1
+    end if
+end loop
+output "Total even numbers: ", COUNT</div>
+            </div>
+        </div>
+
+        <!-- Question 6 -->
+        <div class="question-card">
+            <span class="question-number">Question 6</span>
+            <div class="question-text">
+                Write pseudocode that will perform the following:
+                <ul>
+                    <li>a. Read in 5 separate numbers</li>
+                    <li>b. Calculate the average of the five numbers.</li>
+                    <li>c. Find the smallest (minimum) and largest (maximum) of the five entered numbers.</li>
+                    <li>d. Write out the results found from steps b and c with a message describing what they are</li>
+                </ul>
+            </div>
+            <textarea id="answer6" placeholder="Write your pseudocode here..."></textarea>
+            <div class="button-group">
+                <button class="btn-reveal" onclick="toggleAnswer(6)">Reveal Answer</button>
+                <button class="btn-clear" onclick="clearAnswer(6)">Clear</button>
+            </div>
+            <div class="answer-section" id="solution6">
+                <div class="answer-title">✓ Sample Solution:</div>
+                <div class="answer-code">SUM = 0
+input NUM1
+MIN = NUM1
+MAX = NUM1
+SUM = NUM1
+
+loop COUNT from 2 to 5
+    input CURRENT
+    SUM = SUM + CURRENT
+    
+    if CURRENT < MIN then
+        MIN = CURRENT
+    end if
+    
+    if CURRENT > MAX then
+        MAX = CURRENT
+    end if
+end loop
+
+AVERAGE = SUM / 5
+output "Average: ", AVERAGE
+output "Minimum: ", MIN
+output "Maximum: ", MAX</div>
+            </div>
+        </div>
+
+        <!-- Question 7 -->
+        <div class="question-card">
+            <span class="question-number">Question 7</span>
+            <div class="question-text">
+                Write pseudocode that reads in three numbers from input and writes them all in sorted order.
+            </div>
+            <textarea id="answer7" placeholder="Write your pseudocode here..."></textarea>
+            <div class="button-group">
+                <button class="btn-reveal" onclick="toggleAnswer(7)">Reveal Answer</button>
+                <button class="btn-clear" onclick="clearAnswer(7)">Clear</button>
+            </div>
+            <div class="answer-section" id="solution7">
+                <div class="answer-title">✓ Sample Solution:</div>
+                <div class="answer-code">input NUM1
+input NUM2
+input NUM3
+
+// Sort using conditional logic
+if NUM1 <= NUM2 AND NUM1 <= NUM3 then
+    FIRST = NUM1
+    if NUM2 <= NUM3 then
+        SECOND = NUM2
+        THIRD = NUM3
+    else
+        SECOND = NUM3
+        THIRD = NUM2
+    end if
+else if NUM2 <= NUM1 AND NUM2 <= NUM3 then
+    FIRST = NUM2
+    if NUM1 <= NUM3 then
+        SECOND = NUM1
+        THIRD = NUM3
+    else
+        SECOND = NUM3
+        THIRD = NUM1
+    end if
+else
+    FIRST = NUM3
+    if NUM1 <= NUM2 then
+        SECOND = NUM1
+        THIRD = NUM2
+    else
+        SECOND = NUM2
+        THIRD = NUM1
+    end if
+end if
+
+output FIRST, SECOND, THIRD</div>
+            </div>
+        </div>
+
+        <!-- Question 8 -->
+        <div class="question-card">
+            <span class="question-number">Question 8</span>
+            <div class="question-text">
+                Write pseudocode that will calculate a running sum. A user will enter numbers that will be added to the sum and when a negative number is encountered, stop adding numbers and write out the final result.
+            </div>
+            <textarea id="answer8" placeholder="Write your pseudocode here..."></textarea>
+            <div class="button-group">
+                <button class="btn-reveal" onclick="toggleAnswer(8)">Reveal Answer</button>
+                <button class="btn-clear" onclick="clearAnswer(8)">Clear</button>
+            </div>
+            <div class="answer-section" id="solution8">
+                <div class="answer-title">✓ Sample Solution:</div>
+                <div class="answer-code">SUM = 0
+input NUMBER
+
+loop while NUMBER >= 0
+    SUM = SUM + NUMBER
+    input NUMBER
+end loop
+
+output "Final sum: ", SUM</div>
+            </div>
+        </div>
+
+        <!-- Question 9 -->
+        <div class="question-card">
+            <span class="question-number">Question 9</span>
+            <div class="question-text">
+                Determine if two numbers are equal. If they are equal print "same" otherwise print "different".
+            </div>
+            <textarea id="answer9" placeholder="Write your pseudocode here..."></textarea>
+            <div class="button-group">
+                <button class="btn-reveal" onclick="toggleAnswer(9)">Reveal Answer</button>
+                <button class="btn-clear" onclick="clearAnswer(9)">Clear</button>
+            </div>
+            <div class="answer-section" id="solution9">
+                <div class="answer-title">✓ Sample Solution:</div>
+                <div class="answer-code">input NUM1
+input NUM2
+
+if NUM1 = NUM2 then
+    output "same"
+else
+    output "different"
+end if</div>
+            </div>
+        </div>
+
+        <!-- Question 10 -->
+        <div class="question-card">
+            <span class="question-number">Question 10</span>
+            <div class="question-text">
+                A method returns true if a given string contains the letter "a" otherwise it returns false.
+            </div>
+            <textarea id="answer10" placeholder="Write your pseudocode here..."></textarea>
+            <div class="button-group">
+                <button class="btn-reveal" onclick="toggleAnswer(10)">Reveal Answer</button>
+                <button class="btn-clear" onclick="clearAnswer(10)">Clear</button>
+            </div>
+            <div class="answer-section" id="solution10">
+                <div class="answer-title">✓ Sample Solution:</div>
+                <div class="answer-code">method containsA(TEXT)
+    loop POS from 0 to TEXT.length() - 1
+        if TEXT.charAt(POS) = "a" OR TEXT.charAt(POS) = "A" then
+            return true
+        end if
+    end loop
+    return false
+end method
+
+// Alternative solution without charAt:
+method containsA(TEXT)
+    FOUND = false
+    INDEX = 0
+    loop while INDEX < TEXT.length() AND NOT FOUND
+        if TEXT[INDEX] = "a" OR TEXT[INDEX] = "A" then
+            FOUND = true
+        end if
+        INDEX = INDEX + 1
+    end loop
+    return FOUND
+end method</div>
+            </div>
+        </div>
+
+        <!-- Question 11 -->
+        <div class="question-card">
+            <span class="question-number">Question 11</span>
+            <div class="question-text">
+                A method returns true if a given number is prime otherwise it returns false. A number is prime if it is only divisible by itself and one.
+            </div>
+            <textarea id="answer11" placeholder="Write your pseudocode here..."></textarea>
+            <div class="button-group">
+                <button class="btn-reveal" onclick="toggleAnswer(11)">Reveal Answer</button>
+                <button class="btn-clear" onclick="clearAnswer(11)">Clear</button>
+            </div>
+            <div class="answer-section" id="solution11">
+                <div class="answer-title">✓ Sample Solution:</div>
+                <div class="answer-code">method isPrime(NUMBER)
+    if NUMBER < 2 then
+        return false
+    end if
+    
+    if NUMBER = 2 then
+        return true
+    end if
+    
+    DIVISOR = 2
+    loop while DIVISOR * DIVISOR <= NUMBER
+        if NUMBER mod DIVISOR = 0 then
+            return false
+        end if
+        DIVISOR = DIVISOR + 1
+    end loop
+    
+    return true
+end method
+
+// Alternative clearer version:
+method isPrime(NUM)
+    // Handle special cases
+    if NUM < 2 then
+        return false
+    end if
+    
+    // Check divisibility from 2 to square root
+    FACTOR = 2
+    loop while FACTOR * FACTOR <= NUM
+        if NUM mod FACTOR = 0 then
+            return false  // Found a divisor, not prime
+        end if
+        FACTOR = FACTOR + 1
+    end loop
+    
+    return true  // No divisors found, is prime
+end method</div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2025 IB Pseudocode Practice | DP Computer Science</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">Remember: Write your pseudocode on paper FIRST, then test in a programming language!</p>
+        </footer>
+    </div>
+
+    <script>
+        function toggleAnswer(questionNum) {
+            const solution = document.getElementById('solution' + questionNum);
+            const button = event.target;
+            
+            if (solution.classList.contains('visible')) {
+                solution.classList.remove('visible');
+                button.textContent = 'Reveal Answer';
+                button.classList.remove('btn-hide');
+                button.classList.add('btn-reveal');
+            } else {
+                solution.classList.add('visible');
+                button.textContent = 'Hide Answer';
+                button.classList.remove('btn-reveal');
+                button.classList.add('btn-hide');
+            }
+        }
+
+        function clearAnswer(questionNum) {
+            const textarea = document.getElementById('answer' + questionNum);
+            if (confirm('Are you sure you want to clear your answer?')) {
+                textarea.value = '';
+                textarea.focus();
+            }
+        }
+
+        // Auto-save to localStorage
+        document.querySelectorAll('textarea').forEach((textarea, index) => {
+            const questionNum = index + 1;
+            
+            // Load saved content
+            const saved = localStorage.getItem('answer' + questionNum);
+            if (saved) {
+                textarea.value = saved;
+            }
+            
+            // Save on input
+            textarea.addEventListener('input', function() {
+                localStorage.setItem('answer' + questionNum, this.value);
+            });
+        });
+
+        // Add keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            // Ctrl/Cmd + Enter to reveal answer for focused textarea
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                const focused = document.activeElement;
+                if (focused.tagName === 'TEXTAREA') {
+                    const questionNum = focused.id.replace('answer', '');
+                    const button = focused.parentElement.querySelector('.btn-reveal, .btn-hide');
+                    button.click();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
